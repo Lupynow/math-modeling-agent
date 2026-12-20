@@ -1,0 +1,107 @@
+[
+  {
+    "case": "water",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "4",
+    "status": "completed",
+    "decision": null,
+    "expected": true,
+    "requests": 1,
+    "tokens": 493,
+    "estimated": false,
+    "tools": [
+      "flow"
+    ],
+    "plan": [
+      [
+        "flow"
+      ]
+    ],
+    "elapsed_seconds": 1.901
+  },
+  {
+    "case": "shortage",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "4",
+    "status": "failed",
+    "decision": null,
+    "expected": false,
+    "requests": 2,
+    "tokens": 716,
+    "estimated": false,
+    "tools": [],
+    "plan": [
+      [
+        "flow"
+      ]
+    ],
+    "elapsed_seconds": 1.814
+  },
+  {
+    "case": "chain",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "4",
+    "status": "completed",
+    "decision": null,
+    "expected": true,
+    "requests": 1,
+    "tokens": 702,
+    "estimated": false,
+    "tools": [
+      "forecast",
+      "flow"
+    ],
+    "plan": [
+      [
+        "forecast",
+        "flow"
+      ]
+    ],
+    "elapsed_seconds": 2.069
+  },
+  {
+    "case": "rank",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "4",
+    "status": "completed",
+    "decision": null,
+    "expected": true,
+    "requests": 1,
+    "tokens": 413,
+    "estimated": false,
+    "tools": [
+      "rank"
+    ],
+    "plan": [
+      [
+        "rank"
+      ]
+    ],
+    "elapsed_seconds": 0.971
+  },
+  {
+    "case": "classify",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "4",
+    "status": "completed",
+    "decision": null,
+    "expected": true,
+    "requests": 1,
+    "tokens": 384,
+    "estimated": false,
+    "tools": [
+      "classify"
+    ],
+    "plan": [
+      [
+        "classify"
+      ]
+    ],
+    "elapsed_seconds": 1.216
+  }
+]

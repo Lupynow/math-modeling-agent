@@ -1,0 +1,11 @@
+include LICENSE CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md build_support.py
+include .github/workflows/ci.yml
+recursive-include examples *.csv *.md
+recursive-include skills *.md *.m *.py LICENSE
+recursive-include tests *.py
+recursive-include docs *.md *.txt *.json *.jsonl *.svg
+recursive-include scripts *.py
+include sandbox/.dockerignore
+recursive-include evals *.py *.json *.jsonl *.md
+recursive-include sandbox Dockerfile *.py
+global-exclude *.py[cod]

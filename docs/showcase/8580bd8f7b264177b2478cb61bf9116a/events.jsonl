@@ -1,0 +1,8 @@
+{"event":"created","input":"e35608e50f90066a0c1c73429058cea69c6ea60b192e099f7883100f75892b04","mode":"dynamic","provider":"offline","time":"2026-12-20T14:17:20.579440+00:00"}
+{"bindings":{"flow":{"checker":"flow","demand":"network.demand","input":"network","output":"results.flow.values"}},"checked":[],"event":"plan","pending":["flow"],"reason":"根据本地表格类型、费用约束和前置依赖安排工具。","steps":[{"after":[],"tool":"flow"}],"time":"2026-12-20T14:17:20.593057+00:00","version":1}
+{"event":"call","number":1,"time":"2026-12-20T14:17:20.594056+00:00","tool":"flow"}
+{"detail":"求解器未返回有效解","event":"failure","kind":"solver","time":"2026-12-20T14:17:20.595059+00:00","tool":"flow"}
+{"action":"capacity","checked":[],"event":"revision","pending":["capacity","flow"],"reason":"最低费用未求出，先在独立管网上核实最大流。","source":"rules","time":"2026-12-20T14:17:20.596056+00:00","trigger":"solver","version":2}
+{"event":"call","number":2,"time":"2026-12-20T14:17:20.596558+00:00","tool":"capacity"}
+{"checks":["单位与需求","边容量","节点流量守恒","无增广路","割容量等于流量","供水缺口"],"event":"checked","status":"infeasible","time":"2026-12-20T14:17:20.597557+00:00","tool":"capacity"}
+{"calls":2,"event":"status","requests":0,"seconds":0.015000000013969839,"status":"infeasible","time":"2026-12-20T14:17:20.602068+00:00"}

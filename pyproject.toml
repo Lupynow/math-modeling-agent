@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77,<90", "wheel>=0.45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "math-modeling-agent"
+version = "0.1.0"
+description = "Plan, solve, and independently check small mathematical modeling tasks"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "numpy>=1.26,<3", "pandas>=2.2,<3.1", "scipy>=1.13,<2",
+    "scikit-learn>=1.5,<2", "statsmodels>=0.14.3,<0.16", "matplotlib>=3.8,<4",
+    "pydantic>=2.9,<3", "typer>=0.15,<1", "rich>=13,<16",
+    "langgraph>=1,<2", "langgraph-checkpoint-sqlite>=3,<4",
+    "langsmith>=0.3,<1",
+]
+
+[project.optional-dependencies]
+model = ["httpx>=0.27,<1"]
+dev = [
+    "pytest>=8,<10", "pytest-cov>=6,<9", "build>=1,<2", "ruff>=0.11,<1",
+    "setuptools>=77,<90", "wheel>=0.45,<1",
+]
+
+[project.urls]
+Source = "https://github.com/Lupynow/math-modeling-agent"
+Issues = "https://github.com/Lupynow/math-modeling-agent/issues"
+
+[project.scripts]
+mm-agent = "mm_agent.cli:app"
+
+# Keep templates in their original installable Skills. Map them at build time.
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "mm_agent", "mm_agent.tools", "mm_agent._ml", "mm_agent._optimization",
+    "mm_agent._evaluation", "mm_agent.guides", "mm_agent.samples",
+]
+[tool.setuptools.cmdclass]
+build_py = "build_support.BuildPy"
+[tool.setuptools.package-dir]
+mm_agent = "src/mm_agent"
+"mm_agent._ml" = "skills/math-modeling-solver/references/code-templates/python/ml"
+"mm_agent._optimization" = "skills/math-modeling-solver/references/code-templates/python/optimization"
+"mm_agent._evaluation" = "skills/math-modeling-solver/references/code-templates/python/evaluation"
+"mm_agent.guides" = "skills/math-modeling-solver/references"
+"mm_agent.samples" = "examples"
+
+[tool.setuptools.package-data]
+"mm_agent.guides" = ["cookbook-statistical.md","cookbook-ml.md","cookbook-evaluation.md",
+    "cookbook-network.md","cookbook-optimization.md"]
+"mm_agent.samples" = ["*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: integration tests requiring the local sandbox image"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["skills", "tests/test_python_template_regressions.py"]
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = ["B008"]

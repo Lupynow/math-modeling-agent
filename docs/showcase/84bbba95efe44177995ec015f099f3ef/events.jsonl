@@ -1,0 +1,5 @@
+{"event":"created","input":"0ed2429735434307c0de4274de283b1de8f45ecdf269b02658b922c3b76d9f91","mode":"dynamic","provider":"offline","time":"2026-12-20T14:17:19.507025+00:00"}
+{"bindings":{"flow":{"checker":"flow","demand":"network.demand","input":"network","output":"results.flow.values"}},"checked":[],"event":"plan","pending":["flow"],"reason":"根据本地表格类型、费用约束和前置依赖安排工具。","steps":[{"after":[],"tool":"flow"}],"time":"2026-12-20T14:17:19.523560+00:00","version":1}
+{"event":"call","number":1,"time":"2026-12-20T14:17:19.524559+00:00","tool":"flow"}
+{"checks":["单位与需求","边容量","节点流量守恒","费用复算","残量网络无负费用环"],"event":"checked","status":"ok","time":"2026-12-20T14:17:20.433341+00:00","tool":"flow"}
+{"calls":1,"event":"status","requests":0,"seconds":0.9380000000237487,"status":"completed","time":"2026-12-20T14:17:20.442888+00:00"}

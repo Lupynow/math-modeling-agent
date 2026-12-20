@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "source": "a9a53d185c5ebb31675009dbcc455a6564906964bd351b050051e8132d3c319a",
+  "python": "3.12.16",
+  "os": "win32",
+  "planner": "local_model",
+  "sandbox": "simulated",
+  "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+  "format": "json_schema",
+  "program": "checked-in fixture",
+  "approval": "simulated",
+  "manual_wait_seconds": 0,
+  "budget": {
+    "replans": 3,
+    "retries": 1,
+    "calls": 12,
+    "seconds": 180.0,
+    "tokens": 24000
+  }
+}

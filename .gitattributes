@@ -1,6 +1,8 @@
 * text=auto eol=lf
 # Portable evidence bundles contain checksums over UTF-8 bytes.
 docs/showcase/** text eol=lf
+# Keep the exact bytes emitted by Matplotlib, including its platform line endings.
+docs/showcase/**/*.svg -text -whitespace linguist-generated=true
 evals/results/** text eol=lf
 evals/model-results/** text eol=lf
 docs/model-runs/** text eol=lf

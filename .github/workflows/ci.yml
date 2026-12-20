@@ -1,0 +1,70 @@
+name: Agent and Skills
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONUTF8: "1"
+  MPLBACKEND: Agg
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  regression:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev,model]"
+      - run: python -m pip check
+      - run: python -m ruff check src tests evals scripts sandbox build_support.py
+      - run: python -m ruff format --check src tests evals scripts sandbox build_support.py
+      - run: python -m unittest discover -s tests -p "test_python_template_regressions.py" -v
+      - run: python -m pytest -q -m "not docker" --cov=src/mm_agent --cov-fail-under=80
+      - run: python -m build
+      - name: Install wheel in a separate environment and verify from a temporary directory
+        shell: bash
+        run: |
+          python -m venv build/clean
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            check=build/clean/Scripts/python.exe
+          else
+            check=build/clean/bin/python
+          fi
+          "$check" -m pip install dist/*.whl
+          "$check" -m pip check
+          "$check" -I scripts/smoke_wheel.py
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,model]"
+      - run: docker build -t mm-agent-sandbox:0.1 sandbox
+      - run: python -m pytest -q -m docker
+        env:
+          MM_AGENT_TEST_DOCKER: "1"

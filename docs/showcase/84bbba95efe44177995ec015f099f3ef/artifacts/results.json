@@ -1,0 +1,123 @@
+{
+  "mode": "dynamic",
+  "provider": "offline",
+  "model": null,
+  "prompt_version": "4",
+  "policy_version": "2",
+  "response_format": null,
+  "budget": {
+    "replans": 3,
+    "retries": 1,
+    "calls": 12,
+    "seconds": 180.0,
+    "tokens": 24000
+  },
+  "status": "completed",
+  "message": "已完成全部指定步骤，数值核验通过。",
+  "calls": 1,
+  "replans": 0,
+  "retries": {},
+  "model_requests": 0,
+  "tokens": 0,
+  "estimated_tokens": false,
+  "seconds": 0.9380000000237487,
+  "plans": [
+    {
+      "version": 1,
+      "reason": "根据本地表格类型、费用约束和前置依赖安排工具。",
+      "pending": [
+        "flow"
+      ],
+      "checked": [],
+      "steps": [
+        {
+          "tool": "flow",
+          "after": []
+        }
+      ],
+      "bindings": {
+        "flow": {
+          "input": "network",
+          "output": "results.flow.values",
+          "checker": "flow",
+          "demand": "network.demand"
+        }
+      }
+    }
+  ],
+  "decisions": [
+    "根据本地表格类型、费用约束和前置依赖安排工具。"
+  ],
+  "queue": [],
+  "results": {
+    "flow": {
+      "tool": "flow",
+      "status": "ok",
+      "values": {
+        "flow": [
+          12.0,
+          6.0,
+          0.0,
+          12.0,
+          6.0,
+          18.0,
+          0.0
+        ],
+        "cost": 96.0,
+        "demand": 18.0,
+        "unit": "m3/month"
+      },
+      "detail": ""
+    }
+  },
+  "checks": {
+    "flow": [
+      "单位与需求",
+      "边容量",
+      "节点流量守恒",
+      "费用复算",
+      "残量网络无负费用环"
+    ]
+  },
+  "errors": [],
+  "review": null,
+  "versions": {
+    "python": "3.12.16",
+    "math-modeling-agent": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.10.0",
+    "langgraph": "1.3.5",
+    "langgraph-checkpoint-sqlite": "3.2.0"
+  },
+  "input_digest": "0ed2429735434307c0de4274de283b1de8f45ecdf269b02658b922c3b76d9f91",
+  "tools": {
+    "flow": {
+      "name": "flow",
+      "description": "Minimum-cost network flow, unit costs only",
+      "guide": "cookbook-network.md",
+      "section": "## 1. 有向图网络流（水资源/基础设施类）",
+      "version": "1",
+      "requires_approval": false
+    },
+    "capacity": {
+      "name": "capacity",
+      "description": "Diagnose infeasibility with an independent maximum flow",
+      "guide": "cookbook-network.md",
+      "section": "## 1. 有向图网络流（水资源/基础设施类）",
+      "version": "1",
+      "requires_approval": false
+    },
+    "alternate": {
+      "name": "alternate",
+      "description": "Recover the same linear cost objective via shortest augmenting paths",
+      "guide": "cookbook-network.md",
+      "section": "## 1. 有向图网络流（水资源/基础设施类）",
+      "version": "1",
+      "requires_approval": false
+    }
+  },
+  "pause_after": null
+}

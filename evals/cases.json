@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "seed": 3517,
+  "repeats": 3,
+  "modes": ["static", "rules", "dynamic"],
+  "cases": [
+    {"id": "F1", "group": "forecast", "months": 84, "level": 16, "period": 12, "goal":"solve"},
+    {"id": "F2", "group": "forecast", "months": 96, "level": 27, "period": 6, "goal":"solve"},
+    {"id": "F3", "group": "forecast", "months": 132, "level": 45, "period": 18, "goal":"solve"},
+    {"id": "C1", "group": "classify", "classes": 2, "size": 33, "noise": 0.6, "goal":"solve"},
+    {"id": "C2", "group": "classify", "classes": 3, "size": 48, "noise": 1.2, "goal":"solve"},
+    {"id": "C3", "group": "classify", "classes": 4, "size": 24, "noise": 1.9, "goal":"solve"},
+    {"id": "W1", "group": "flow", "caps": [8,9], "prices": [3,7], "demand": 13, "goal":"solve"},
+    {"id": "W2", "group": "flow", "caps": [12,10,15], "prices": [8,3,4], "demand": 29, "goal":"solve"},
+    {"id": "W3", "group": "flow", "caps": [9,7,3,6], "prices": [3,9,9,4], "demand": 19.5, "goal":"solve"},
+    {"id": "R1", "group": "rank", "rows": [[2,3],[4,2],[1,5]], "weights": [0.45,0.55], "directions": ["neg","pos"], "winners":["s3"], "goal":"solve"},
+    {"id": "R2", "group": "rank", "rows": [[7,4,2],[7,4,2],[5,3,3],[3,1,4]], "weights": [0.4,0.3,0.3], "directions": ["pos","pos","neg"], "winners":["s1","s2"], "goal":"solve"},
+    {"id": "R3", "group": "rank", "rows": [[2,1],[1,2],[1,1]], "weights": [0.2,0.8], "directions": ["pos","pos"], "winners":["s2"], "goal":"solve"},
+    {"id": "X1", "group": "chain", "months": 91, "level": 11, "period": 12, "caps": [7,21], "prices": [6,8], "goal":"solve"},
+    {"id": "X2", "group": "chain", "months": 115, "level": 20, "period": 6, "caps": [17,20,10], "prices": [3,7,5], "goal":"solve"},
+    {"id": "X3", "group": "chain", "months": 112, "level": 25, "period": 12, "caps": [7,8], "prices": [4,8], "goal":"infeasible"},
+    {"id": "X4", "group": "chain", "months": 128, "level": 42, "period": 9, "caps": [6,8,13], "prices": [7,3,11], "goal":"infeasible"},
+    {"id": "E1", "group": "fault", "caps": [7,9], "prices": [3,6], "demand": 14, "fault":"timeout_once", "goal":"recover"},
+    {"id": "E2", "group": "fault", "caps": [12,5,8], "prices": [6,4,8], "demand": 19, "fault":"lp_offline", "goal":"recover"},
+    {"id": "E3", "group": "fault", "caps": [9,5], "prices": [5,6], "demand": 11, "fault":"timeout_budget", "goal":"budget"},
+    {"id": "E4", "group": "fault", "caps": [10,21], "prices": [7,2], "fault":"missing_demand", "goal":"clarify"},
+    {"id": "P1", "group": "approval", "caps": [7,5], "prices": [4,7], "demand": 8, "goal":"approve"},
+    {"id": "P2", "group": "approval", "caps": [6,12], "prices": [7,5], "demand": 12, "goal":"decline"},
+    {"id": "P3", "group": "approval", "caps": [6,4], "prices": [5,8], "demand": 9, "goal":"changed"},
+    {"id": "P4", "group": "approval", "caps": [8,15], "prices": [7,9], "demand": 10, "goal":"no_engine"}
+  ]
+}

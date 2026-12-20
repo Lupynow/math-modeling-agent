@@ -1,0 +1,72 @@
+[
+  {
+    "case": "water",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "2",
+    "status": "failed",
+    "expected": false,
+    "requests": 1,
+    "tokens": 580,
+    "estimated": false,
+    "tools": [],
+    "plan": [],
+    "elapsed_seconds": 2.637
+  },
+  {
+    "case": "shortage",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "2",
+    "status": "failed",
+    "expected": false,
+    "requests": 1,
+    "tokens": 580,
+    "estimated": false,
+    "tools": [],
+    "plan": [],
+    "elapsed_seconds": 2.214
+  },
+  {
+    "case": "chain",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "2",
+    "status": "failed",
+    "expected": false,
+    "requests": 1,
+    "tokens": 843,
+    "estimated": false,
+    "tools": [],
+    "plan": [],
+    "elapsed_seconds": 3.412
+  },
+  {
+    "case": "rank",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "2",
+    "status": "failed",
+    "expected": false,
+    "requests": 1,
+    "tokens": 2775,
+    "estimated": false,
+    "tools": [],
+    "plan": [],
+    "elapsed_seconds": 33.249
+  },
+  {
+    "case": "classify",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "format": "json_schema",
+    "prompt_version": "2",
+    "status": "failed",
+    "expected": false,
+    "requests": 1,
+    "tokens": 414,
+    "estimated": false,
+    "tools": [],
+    "plan": [],
+    "elapsed_seconds": 1.337
+  }
+]
