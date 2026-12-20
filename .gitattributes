@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Portable evidence bundles contain checksums over UTF-8 bytes.
+docs/showcase/** text eol=lf
+evals/results/** text eol=lf
+evals/model-results/** text eol=lf
+docs/model-runs/** text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
